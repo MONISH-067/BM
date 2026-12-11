@@ -1,0 +1,67 @@
+{% extends "base.html" %}{% load static %}{% block content %}
+<section class="hero" id="services">
+<div class="intro">
+<div class="eyebrow"><span class="dot"></span> SIMATS STUDENT SERVICES
+</div>
+<h1>Practice<br><em>Programs.</em>
+</h1>
+<p>Get help with your practice questions, from a single problem to your full course.
+</p>
+<div class="actions"><a class="button ink" href="#pricing">Explore pricing <span aria-hidden="true">↓</span></a><a class="textlink" href="#how">How it works <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+<figure class="poster" aria-label="Practice Program workstation">
+<div class="poster-label"><span><i></i> PROGRAM LAB</span><span aria-hidden="true">⌘</span>
+</div>
+<img src="{% static 'workstation.webp' %}" width="840" height="512" alt="Isometric graphite desktop computer with a lime code prompt on its screen.">
+<figcaption><span>PRACTICE STATION</span><span class="barcode" aria-hidden="true"></span>
+</figcaption>
+</figure>
+</section>
+<section class="pricing" id="pricing">
+<div class="sectiontop">
+<div>
+<div class="eyebrow"><span class="line"></span> PRICING
+</div>
+<h2>Choose your coverage<span class="greendot">.</span>
+</h2>
+</div><span class="delivery">◷ &nbsp;24-hour standard delivery</span>
+</div>
+<div class="tiers">{% for tier in tiers %}<a class="tier {% if tier.position == 5 %}featured{% endif %}" href="{% url 'tier' tier.position %}" aria-label="{{ tier.title }}, ₹{{ tier.price }}, {{ tier.coverage }}. View details.">
+<div class="tierhead"><span class="meter m{{ tier.position }}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="arrow">↗</span>
+</div>
+<h3>{{ tier.title }}
+</h3>
+<div class="price"><span>₹</span>{{ tier.price }}
+</div>
+<p>{{ tier.coverage }}
+</p></a>{% endfor %}
+</div>
+</section>
+<section id="how" class="how">
+<div class="eyebrow"><span class="line"></span> HOW IT WORKS
+</div>
+<h2>Getting started
+</h2>
+<div class="steps">
+<article>
+<h3>Choose a tier
+</h3>
+<p>Use your question count to find the right coverage. Bulk pricing starts at two questions.
+</p>
+</article>
+<article>
+<h3>Verify your account
+</h3>
+<p>Sign in and confirm your email with a one-time code. Add your registration number for review.
+</p>
+</article>
+<article>
+<h3>Plan your session
+</h3>
+<p>Allow 24 hours for standard delivery. Contact support about shorter deadlines.
+</p>
+</article>
+</div>
+</section>
+{% endblock %}

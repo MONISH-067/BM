@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}Verify sign-in · Black Market{% endblock %}{% block content %}
+<section class="panel"><a href="/sign-in/" class="back">← Restart sign-in</a>
+<div class="eyebrow"><span class="dot"></span> SIGN-IN VERIFICATION
+</div>
+{% if staff %}
+<h1>Authenticator<em>.</em>
+</h1>{% if setup_key %}
+<p>Add this setup key to your authenticator app using a time-based account, then enter the code it generates.
+</p>
+<p class="key">{{ setup_key }}
+</p>{% else %}
+<p>Enter the current six-digit code from your authenticator app.
+</p>{% endif %}
+{% else %}
+<h1>Check your email<em>.</em>
+</h1>
+<p>Enter the six-digit code for <strong>{{ email }}</strong>. It expires in 10 minutes.
+</p>{% if file_delivery %}
+<p class="footnote">Local email delivery · Open the latest message in <code>.local/mail</code>.
+</p>{% endif %}{% endif %}
+{% if notice %}
+<p class="notice" role="status">{{ notice }}
+</p>{% endif %}
+<form method="post">{% csrf_token %}<label for="code">Verification code</label><input class="code" id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" required autofocus>
+{% if not staff %}<label class="check"><input type="checkbox" name="remember"> Remember this device for 30 days</label>{% endif %}<button class="button ink">Verify and continue <span>→</span></button>
+</form>
+{% if not staff %}
+<form method="post">{% csrf_token %}<button class="textlink" name="action" value="resend">Send a new code</button>
+</form>{% endif %}
+</section>{% endblock %}

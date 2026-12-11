@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<section class="panel"><a class="back" href="/#pricing">← All pricing</a>
+<div class="eyebrow"><span class="dot"></span>PRACTICE PROGRAMS
+</div>
+<h1>{{ tier.title }}<em>.</em>
+</h1>
+<div class="bigprice">₹{{ tier.price }}
+</div>
+<p>{{ tier.coverage }}. {% if tier.position > 1 %}For orders of two or more questions, the lowest tier covering your question count applies.{% endif %}
+</p>
+<dl>
+<div><dt>Standard delivery</dt><dd>24 hours</dd>
+</div>
+<div><dt>First revision</dt><dd>Included</dd>
+</div>
+</dl><a class="button ink" href="{% if user.is_authenticated %}/account/{% else %}/sign-in/{% endif %}">{% if user.is_authenticated %}View account{% else %}Sign in to get started{% endif %} <span>→</span></a>
+</section>{% endblock %}

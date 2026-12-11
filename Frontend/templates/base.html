@@ -1,0 +1,28 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8f2"><title>{% block title %}Black Market · Student services{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'market.css' %}"><script src="{% static 'site.js' %}" defer></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="wrap nav"><a href="/" class="brand"><span class="mark" aria-hidden="true">b<span>m</span></span> Black Market</a>
+<nav aria-label="Main"><a href="/#services">Services</a><a href="/#pricing">Pricing</a><a href="/support/">Support</a>
+</nav>
+<a class="button ink small" href="{% if user.is_authenticated %}/account/{% else %}/sign-in/{% endif %}">{% if user.is_authenticated %}My account{% else %}Sign in{% endif %} <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+<main id="main" class="wrap">{% if messages %}
+<div role="status" class="messages">{% for message in messages %}
+<p>{{ message }}
+</p>{% endfor %}
+</div>{% endif %}{% block content %}{% endblock %}
+</main>
+<footer class="wrap"><a href="/" class="footerbrand">Black Market <small>by B M S</small></a>
+<div><a href="/policies/terms/">Terms</a><a href="/policies/privacy/">Privacy</a><a href="/policies/refunds/">Refunds</a><a href="/policies/cookies/">Cookies</a>
+</div>
+</footer>
+<aside class="cookie" hidden aria-label="Cookie notice">We use essential cookies for sign-in. <a href="/policies/cookies/">Manage cookies</a><button id="dismiss" type="button">Got it</button>
+</aside>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Support · Black Market{% endblock %}{% block content %}
+<section class="panel"><a class="back" href="/">← Back to services</a>
+<div class="eyebrow"><span class="dot"></span> STUDENT SUPPORT
+</div>
+<h1>Support<em>.</em>
+</h1>
+<p>Send a question to the team. Service hours are 9 am to 9 pm daily, India time.
+</p>
+{% if user.is_authenticated %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="button ink">Submit ticket <span>→</span></button>
+</form>
+{% if tickets %}
+<h2>Your tickets
+</h2>{% for ticket in tickets %}
+<details><summary>{{ ticket.subject }}</summary>
+<p>{{ ticket.message }}
+</p>
+<p><strong>Support</strong> · {{ ticket.reply|default:"Awaiting a reply" }}
+</p>
+</details>{% endfor %}{% endif %}
+{% else %}<a class="button ink" href="/sign-in/">Sign in to open a ticket <span>→</span></a>{% endif %}
+</section>{% endblock %}

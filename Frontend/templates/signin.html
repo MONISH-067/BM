@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Sign in · Black Market{% endblock %}{% block content %}
+<section class="panel"><a class="back" href="/">← Back to services</a>
+<div class="eyebrow"><span class="dot"></span> ACCOUNT ACCESS
+</div>
+<h1>Sign in<em>.</em>
+</h1>
+{% if preview %}
+<p>Try the sign-in flow with a local preview account. Your verification email is saved in <code>.local/mail</code> on this computer.
+</p>
+<form method="post" action="{% url 'preview' %}">{% csrf_token %}<button class="button ink">Continue with preview account <span>→</span></button>
+</form>
+{% else %}
+<p>Continue with Google to access your student account. On a new device, we’ll send a six-digit code to your email.
+</p>
+<form method="post" action="{% url 'google_login' %}">{% csrf_token %}<button class="button ink">Continue with Google <span>→</span></button>
+</form>{% endif %}
+<div class="footnote">New here? Your first sign-in creates your account.
+</div>
+</section>{% endblock %}

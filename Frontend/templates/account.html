@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}My account · Black Market{% endblock %}{% block content %}
+<section class="panel">
+<div class="eyebrow"><span class="dot"></span> STUDENT ACCOUNT
+</div>
+<h1>My account<em>.</em>
+</h1>
+<p>{{ user.email }}
+</p>
+<div class="notice">{% if member.status == "approved" %}Your account is approved.{% elif member.status == "rejected" %}Your account review was declined. Contact support for help.{% elif member.registration %}Your account is being reviewed.{% else %}Complete your profile to submit your account for review.{% endif %}
+</div>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="button ink">Save profile <span>→</span></button>
+</form>
+<div class="accountlinks">{% if user.is_staff %}<a href="/admin/">Administration ↗</a>{% endif %}<a href="/support/">My support tickets ↗</a>
+</div>
+<form method="post" action="/sign-out/" class="logout">{% csrf_token %}<button>Sign out</button><button name="all" value="1">Sign out of all devices</button>
+</form>
+</section>{% endblock %}
